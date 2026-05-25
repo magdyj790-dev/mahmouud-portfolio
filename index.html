@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title> mahmoud magdy| Portfolio</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body{
+            background: #0f172a;
+            color: white;
+        }
+
+        /* Scroll Bar */
+
+        ::-webkit-scrollbar{
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb{
+            background: #00b4d8;
+            border-radius: 20px;
+        }
+
+        /* Navbar */
+
+        nav{
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        nav h1{
+            font-size: 28px;
+            color: #00b4d8;
+        }
+
+        nav ul{
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li{
+            margin-left: 25px;
+        }
+
+        nav ul li a{
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 17px;
+        }
+
+        nav ul li a:hover{
+            color: #00b4d8;
+        }
+
+        /* Hero Section */
+
+        .hero{
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background:
+            linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+            url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content h2{
+            font-size: 60px;
+        }
+
+        .hero-content span{
+            color: #00b4d8;
+        }
+
+        .hero-content p{
+            margin-top: 20px;
+            font-size: 20px;
+            color: #ddd;
+        }
+
+        .btn{
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 35px;
+            background: #00b4d8;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover{
+            transform: scale(1.1);
+            background: #0096c7;
+        }
+
+        /* Sections */
+
+        section{
+            padding: 100px 10%;
+        }
+
+        .title{
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .title h2{
+            font-size: 40px;
+            color: #00b4d8;
+        }
+
+        .title p{
+            color: #bbb;
+            margin-top: 10px;
+        }
+
+        /* About */
+
+        .about-box{
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 20px;
+            line-height: 1.8;
+            box-shadow: 0 0 20px rgba(0,180,216,0.3);
+            transition: 0.4s;
+        }
+
+        .about-box:hover{
+            transform: translateY(-10px);
+        }
+
+        /* Skills */
+
+        .skills-container{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 25px;
+        }
+
+        .skill{
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .skill:hover{
+            transform: scale(1.05);
+            background: #00b4d8;
+        }
+
+        .skill i{
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        /* Experience */
+
+        .cards{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+            gap: 30px;
+        }
+
+        .card{
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 20px;
+            transition: 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .card:hover{
+            transform: translateY(-10px);
+            border-color: #00b4d8;
+        }
+
+        .card h3{
+            margin-bottom: 15px;
+            color: #00b4d8;
+        }
+
+        /* Stats */
+
+        .stats{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap: 25px;
+            text-align: center;
+        }
+
+        .stat-box{
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .stat-box h2{
+            color: #00b4d8;
+            font-size: 45px;
+        }
+
+        /* Contact */
+
+        .contact-box{
+            text-align: center;
+            background: #1e293b;
+            padding: 50px;
+            border-radius: 20px;
+        }
+
+        .socials{
+            margin-top: 25px;
+        }
+
+        .socials a{
+            color: white;
+            font-size: 28px;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        .socials a:hover{
+            color: #00b4d8;
+        }
+
+        footer{
+            text-align: center;
+            padding: 25px;
+            background: #020617;
+            color: #aaa;
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px){
+
+            nav{
+                flex-direction: column;
+            }
+
+            nav ul{
+                margin-top: 15px;
+            }
+
+            .hero-content h2{
+                font-size: 40px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+        <h1>abo taha </h1>
+
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#stats">Achievements</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h2>
+                Hello, I'm <span>mahmoud magdy, yousef magdy's brother </span>
+            </h2>
+
+            <p>
+                Business Administration Graduate | Marketing Specialist | Future Entrepreneur
+            </p>
+
+            <a href="WhatsApp Image 2026-05-11 at 10.42.06 PM.jpeg" class="btn">
+                Download CV
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+
+    <section id="about">
+
+        <div class="title">
+            <h2>About Me</h2>
+            <p>Who am I ?</p>
+        </div>
+
+        <div class="about-box">
+
+            <p>
+                I am a graduate of the Faculty of Commerce, Department of Business Administration.
+                Passionate about management, marketing, and business development.
+                I always strive to improve my skills and gain practical experience.
+                I can work under pressure, lead teams, and communicate effectively.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Skills -->
+
+    <section id="skills">
+
+        <div class="title">
+            <h2>My Skills</h2>
+            <p>What I can do</p>
+        </div>
+
+        <div class="skills-container">
+
+            <div class="skill">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Marketing</h3>
+            </div>
+
+            <div class="skill">
+                <i class="fa-solid fa-users"></i>
+                <h3>Team Work</h3>
+            </div>
+
+            <div class="skill">
+                <i class="fa-solid fa-briefcase"></i>
+                <h3>Management</h3>
+            </div>
+
+            <div class="skill">
+                <i class="fa-solid fa-laptop"></i>
+                <h3>Microsoft Office</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Experience -->
+
+    <section id="experience">
+
+        <div class="title">
+            <h2>Experience</h2>
+            <p>My previous work</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Sales Representative</h3>
+
+                <p>
+                    Worked in sales for over one year and achieved excellent sales targets.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Marketing Internship</h3>
+
+                <p>
+                    Participated in digital marketing campaigns and social media management.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Customer Service</h3>
+
+                <p>
+                    Handled customer communication and solved problems professionally.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Stats -->
+
+    <section id="stats">
+
+        <div class="title">
+            <h2>Achievements</h2>
+            <p>Some numbers about me</p>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-box">
+                <h2>3+</h2>
+                <p>Years Experience</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>20+</h2>
+                <p>Projects Completed</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>15+</h2>
+                <p>Happy Clients</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>5</h2>
+                <p>Certificates</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+
+    <section id="contact">
+
+        <div class="title">
+            <h2>Contact Me</h2>
+            <p>Let's work together</p>
+        </div>
+
+        <div class="contact-box">
+
+            <p>
+                Email : ahmed@gmail.com
+            </p>
+
+            <p>
+                Phone : +20 10 50078738
+            </p>
+
+            <p>
+                mansoura, Egypt
+            </p>
+
+            <div class="socials">
+
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 mahmoud magdy | All Rights Reserved
+    </footer>
+
+</body>
+</html>
